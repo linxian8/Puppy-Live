@@ -1,0 +1,38 @@
+.auth-password-status{display:block;font-size:.85rem;line-height:1.4;color:#9f4b49;margin:3px 0 6px}
+.auth-password-status:empty{display:none}
+.login .auth-adult{display:flex;align-items:center;gap:9px;font-size:.9rem;margin-top:16px}
+.login .auth-adult input{width:19px;height:19px;accent-color:var(--accent)}
+.account-card-page,.onboarding-page{max-width:480px;margin-inline:auto;display:flex;flex-direction:column;gap:16px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.account-card-title,.guide-intro{text-align:center;padding:10px 0 2px}
+.account-card-title h1,.guide-intro h1{font-size:clamp(1.3rem,5vw,1.65rem);margin:12px 0 6px;line-height:1.3}
+.account-card-title p,.guide-intro p{font-size:.94rem;line-height:1.65;color:var(--muted);margin:0}
+.account-card-chip,.guide-emblem{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;flex:none;border-radius:23px;color:#428263;background:linear-gradient(150deg,#fff9,#d7efde9c);border:1px solid #ffffffc9;box-shadow:inset 0 1px 2px #fff,0 8px 21px #a8c8ad42}
+.account-card-chip .ico,.guide-emblem .ico{width:29px;height:29px}
+.account-card-art{position:relative;isolation:isolate;overflow:hidden;border-radius:30px;min-height:196px;padding:20px;border:1px solid #fff;background:radial-gradient(ellipse at 95% 5%,#fffb,transparent 60%),linear-gradient(140deg,#ffd3b9,#fff7ee 45%,#e6dff1);box-shadow:inset 0 1px 4px #fff,0 12px 24px #ad7e6550;display:flex;flex-direction:column;gap:8px}
+.account-card-brand{display:flex;align-items:center;gap:9px;color:#543c37;font-size:1rem}
+.account-card-brand .logo{width:39px;height:39px;border-radius:13px}
+.account-card-label{color:#83635b;font-size:.86rem;margin-top:14px}
+.account-card-number{font-size:clamp(1.6rem,7vw,2.5rem);letter-spacing:.075em;color:#43312e;font-weight:850;line-height:1.25;overflow-wrap:anywhere}
+.account-card-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:11px;margin-top:4px;border-top:1px solid #fffc;color:#8c6c63;font-size:.83rem}
+.account-card-actions,.guide-actions{display:flex;gap:10px;align-items:stretch}
+.account-card-actions>button,.guide-actions>button{flex:1;min-width:0;min-height:48px;display:flex;justify-content:center;align-items:center;gap:5px;white-space:normal;line-height:1.4}
+.account-card-actions .ico,.guide-actions .ico{width:21px;height:21px;flex:none}
+.account-card-note{margin:0;text-align:center;font-size:.85rem;color:var(--muted);line-height:1.5}
+.account-card-page>.fullbutton{margin-top:5px;display:flex;align-items:center;justify-content:center;gap:6px}
+.guide-progress{display:flex;justify-content:center;gap:7px;align-items:center;margin-top:8px}
+.guide-progress i{height:5px;width:34px;border-radius:9px;background:#927c7240}
+.guide-progress i.done{background:var(--accent)}
+.guide-emblem{width:82px;height:82px;border-radius:31px;color:#b86a3f;background:linear-gradient(155deg,#fff,#ffcfad9c);box-shadow:inset 0 1px 2px #fff,0 9px 20px #c3976952}
+.guide-emblem .ico{width:39px;height:39px}
+.guide-intro{padding:20px 4px 10px}
+.guide-illustration{border-radius:27px;background:#fff7;border:1px solid #fff;box-shadow:inset 0 1px 5px #fff,0 9px 20px #ad96862a;padding:10px;display:grid;gap:9px}
+.guide-feature{min-height:72px;display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #fff;border-radius:19px;background:linear-gradient(135deg,#fffb,#ffffff44)}
+.guide-feature-icon{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#ffd9bd,#fff0df);color:#b16b43;border:1px solid #fff}
+.guide-feature-icon.alt{background:linear-gradient(135deg,#d6e4df,#f0f8f4);color:#508476}
+.guide-feature>span:nth-child(2){flex:1;min-width:0;line-height:1.4}
+.guide-feature strong{display:block;font-size:1rem;color:#443b35}
+.guide-feature small{display:block;color:var(--muted);font-size:.85rem;margin-top:3px;line-height:1.4}
+.guide-feature>.ico{width:16px;height:16px;color:#a69b91;flex:none}
+.guide-skip{font-size:.9rem;padding:0 9px;min-width:44px}
+.guide-actions{margin-top:8px}
+@media(max-width:340px){.account-card-page,.onboarding-page{padding-inline:12px}.account-card-art{padding:16px}.guide-feature{gap:9px;padding:9px}}

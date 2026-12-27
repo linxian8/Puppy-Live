@@ -1,0 +1,10 @@
+const fs=require('fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+const app=fs.readFileSync('client/app.js','utf8'),ctx={};
+vm.createContext(ctx);
+vm.runInContext(app.split('\n').find(x=>x.startsWith('const icon='))+';this.icon=icon',ctx);
+const svg=ctx.icon('refresh');
+assert.match(svg,/M20 4v6h-6M20 10a8\.5 8\.5/);
+assert.doesNotMatch(svg,/M20 7v5h-5M4 17/);
+assert.doesNotMatch(app,/允许再认其他主人|允许再收小狗/);
+assert.match(app,/\['no_owner','认主人'\],\['no_dog','收小狗'\]/);
+console.log('PASS shared single-arrow refresh icon and concise agreement copy');

@@ -1,0 +1,16 @@
+/* Compact viewer-relative actions; the avatar/name stays a separate tap target. */
+.people-entry{display:flex;align-items:center;gap:8px;min-height:70px;border-bottom:1px solid var(--line);padding:10px 16px}
+.people-entry .friend-profile-entry{min-width:0;flex:1;margin:0;gap:8px}
+.people-entry .friend-profile-entry>.avatar{width:40px;height:40px;flex:none}
+.people-entry .summary strong{font-size:15px;font-weight:700}
+.people-entry .summary small{font-size:11px;white-space:nowrap}
+.people-entry .people-actions{display:flex;align-items:center;flex:none;gap:5px}
+.people-entry .people-actions>button{min-height:40px;font-size:12px;font-weight:600;padding:6px 9px;white-space:nowrap}
+.people-entry .people-actions>.people-follow-control{min-width:54px}
+.people-entry .people-actions>.friend-control{min-width:67px}
+.add-friend-search #addUidForm{display:flex;align-items:center;gap:8px;margin:10px 0 0}
+.add-friend-search #addUidForm input{min-width:0;flex:1}
+.add-friend-search #addUidForm>button{flex:none;min-height:46px;white-space:nowrap}
+.add-friend-search #addUidResult:empty{display:none}
+.add-friend-search #addUidResult .people-entry{border-bottom:0;border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px;min-height:58px}
+@media(max-width:350px){.people-entry{padding-inline:12px;gap:5px}.people-entry .friend-profile-entry{gap:5px}.people-entry .friend-profile-entry>.avatar{width:34px;height:34px}.people-entry .people-actions{gap:4px}.people-entry .people-actions>button{font-size:11px;padding-inline:7px;min-height:40px}.people-entry .people-actions>.people-follow-control{min-width:47px}.people-entry .people-actions>.friend-control{min-width:60px}}

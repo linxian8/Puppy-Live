@@ -1,0 +1,16 @@
+.puppy-status-card,.puppy-status-person{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:14px;margin:0 0 12px}
+.puppy-status-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}.puppy-status-head h3{font-size:16px;margin:0;font-weight:700}
+.puppy-status-person-head{display:flex;align-items:center;gap:11px;min-width:0}.puppy-status-person-head>div{flex:1;min-width:0}.puppy-status-person-head strong,.puppy-status-person-head small{display:block;overflow-wrap:anywhere}.puppy-status-person-head small{margin-top:3px;font-size:12px}.puppy-status-person-head .avatar{width:43px;height:43px}
+.puppy-status-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px}.puppy-status-chips span{display:inline-flex;max-width:100%;align-items:center;gap:5px;border-radius:20px;background:#f1f3ed;color:#52674b;font-size:13px;font-weight:550;padding:5px 9px;overflow-wrap:anywhere}.puppy-status-chips i{font-size:15px;font-style:normal;flex:none}
+.puppy-status-selection{min-height:40px}.puppy-status-selection p{margin-top:5px}.puppy-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}.puppy-status-grid .puppy-status-choice{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#f7f5f1;border:1px solid transparent;border-radius:12px;min-height:72px;padding:9px 4px;font-size:12px;line-height:1.35;text-align:center;overflow-wrap:anywhere;min-width:0}.puppy-status-emoji{font-size:22px;line-height:1.15}.puppy-status-grid .puppy-status-choice.selected{border-color:#b7c9a9;background:#eaf0e5;color:#45613c;font-weight:650}.puppy-status-tick{position:absolute;top:4px;right:5px;font-size:12px;color:#45613c}.puppy-status-grid .puppy-status-add{border-color:#d8d0c8;border-style:dashed;background:transparent;color:var(--muted)}
+.puppy-status-actions{display:flex;gap:8px;margin-top:12px}.puppy-status-actions>button{flex:1;min-width:0}.puppy-status-revoke{min-height:42px;color:var(--accent);font-size:13px;padding:4px 0}.puppy-status-hint{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}.puppy-status-custom{padding:10px 0 4px;border-top:1px solid var(--line)}.puppy-status-custom label{margin-top:8px}.puppy-status-widget-person{display:flex;gap:8px;align-items:flex-start;margin:9px 0}.puppy-status-widget-person>div{flex:1;min-width:0}.puppy-status-widget-person strong,.puppy-status-widget-person small{display:block;font-size:13px}.puppy-status-widget-person small{margin-top:3px}.puppy-status-widget-person .puppy-status-chips{margin:4px 0 0}
+@media(max-width:350px){.puppy-status-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}
+
+/* Shared by the homepage and the dedicated status view. */
+.puppy-status-head .puppy-status-revoke{margin-left:auto;min-height:32px}
+.puppy-status-hint{display:block}
+.puppy-status-sync{display:block;min-height:0}
+.puppy-status-sync:not(:empty){margin-top:4px}
+.puppy-status-empty{font-size:13px;margin:8px 0 0}
+#widget-status .puppy-status-grid .puppy-status-choice{min-height:68px}
+@media(max-width:350px){.puppy-status-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.puppy-status-grid .puppy-status-choice{font-size:11px;min-width:0}}

@@ -1,0 +1,25 @@
+/* Chat actions and search are part of the local app UI. */
+.chat-action-popover{width:180px}
+.chat-action-popover button{min-height:46px}
+.chat-action-popover .unread{margin-left:auto;flex:none}
+.chat-avatar-btn{padding:0!important;min-height:36px!important;width:36px;height:36px;flex:0 0 36px;align-self:flex-end;border-radius:50%!important}
+.chat-avatar-btn .avatar{width:32px;height:32px}
+.chat-search-hit .bubble,.chat-search-hit .relation-message,.chat-search-hit .contract-message{outline:2px solid var(--accent);outline-offset:3px}
+.chat-search-page{padding:14px 16px}
+.chat-search-form{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.chat-search-input{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding:0 12px;background:var(--surface-container-low,#f1f0ec);border:1px solid var(--line);border-radius:24px}
+.chat-search-input .ico{width:20px;height:20px;color:var(--muted);flex:none}
+.chat-search-input input{background:transparent!important;border:0!important;padding:12px 0!important;font-size:14px;min-width:0;box-shadow:none!important}
+.chat-search-form>button{flex:none}
+.chat-search-hint{text-align:center;padding:20px 0;font-size:13px}
+.chat-search-section{padding-bottom:10px}
+.chat-search-section h3{font-size:14px;color:var(--muted);margin:16px 0 3px;font-weight:650}
+.chat-search-row{padding:10px 0!important;background:transparent}
+.chat-search-row>.avatar{width:40px;height:40px;flex:none}
+.chat-search-row>.ico{width:16px;flex:none;color:var(--muted)}
+.chat-search-message .summary small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.chat-search-time{font-size:10px;color:var(--muted);flex:none;max-width:64px}
+@media(max-width:350px){.chat-search-page{padding:12px}.chat-search-form{gap:5px}.chat-search-input{padding:0 9px;gap:5px}.chat-search-input input{font-size:12px}.chat-search-form>button{padding:0 14px}}
+.chat-history-caption{text-align:center;padding:6px;color:var(--muted);font-size:12px}
+.chat-history-footer{padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+.chat-history-footer button{margin:0}

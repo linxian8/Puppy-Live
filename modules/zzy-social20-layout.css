@@ -1,0 +1,97 @@
+/* Social.20: optical alignment for existing glass surfaces, independent of
+   feature modules. The same inset aligns grouped-list labels, icons and rules. */
+:root{--lg-row-inset:16px;--lg-page-inset:18px}
+.rel-section>.rel-section-head,
+.rel-section>.relation-row,
+.rel-section>.agreement-rule,
+.rel-section>.rel-end-record,
+.rel-section>.widget-edit-row{
+ padding-inline:var(--lg-row-inset);
+}
+.rel-section>.rel-end-record,
+.rel-section>.relation-row,
+.rel-section>.agreement-rule,
+.rel-section>.widget-edit-row{
+ position:relative;border-bottom:0;
+}
+.rel-section>.rel-end-record+.rel-end-record::before,
+.rel-section>.relation-row+.relation-row::before,
+.rel-section>.agreement-rule+.agreement-rule::before,
+.rel-section>.widget-edit-row+.widget-edit-row::before{
+ content:"";position:absolute;top:0;left:var(--lg-row-inset);right:var(--lg-row-inset);height:1px;background:var(--line);pointer-events:none;
+}
+.rel-section>.rel-end-record>span:last-child{min-width:0}
+.rel-section>.widget-edit-row>strong{min-width:0;overflow-wrap:anywhere}
+
+/* Device detail uses full-width tap targets, with one common inner inset.
+   Undo the older official-app button's special external margins. */
+.device-detail-actions>.device-detail-row,
+.device-detail-actions>.device-detail-row[data-act="device-official"]{
+ position:relative;width:100%;margin:0;padding:13px var(--lg-row-inset);
+ min-height:50px;border:0;border-radius:0;gap:10px;
+}
+.device-detail-actions .device-detail-row+.device-detail-row{border-top:0}
+.device-detail-actions .device-detail-row+.device-detail-row::before{
+ content:"";position:absolute;top:0;left:var(--lg-row-inset);right:var(--lg-row-inset);
+ height:1px;background:var(--line);pointer-events:none;
+}
+.device-detail-actions>.device-detail-row:last-child{border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+.device-detail-actions .device-detail-row>.ico{width:17px;height:17px;color:var(--muted);flex:none}
+.device-add-section>.device-kind-grid{padding:12px var(--lg-row-inset) 14px}
+.device-page #deviceScan{padding-inline:0}
+.device-page .device-scan-title{padding:8px var(--lg-row-inset)}
+.device-page .device-scan-row{padding-inline:var(--lg-row-inset);margin:0 0 9px}
+.device-page .device-scan-row>.dash-icon{flex:none}
+
+/* Related list containers audited for the same edge-touching text. */
+.chat-search-section{padding:0 var(--lg-row-inset) 4px;overflow:hidden;margin:0 0 12px}
+.chat-search-section h3{margin:13px 0 3px}
+.chat-search-section .chat-search-row:last-child{border-bottom:0}
+.drawer .account-row{padding-inline:12px}
+.drawer .account-row>.account-name{min-width:0;overflow:hidden}
+.drawer .account-row>.account-name>strong,.drawer .account-row>.account-name>small{
+ display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.drawer .account-row>.ico{flex:none}
+.tree-settings{padding-inline:var(--lg-row-inset)}
+.tree-settings>h3,.tree-settings>p{margin-inline:0}
+.tree-setting-row{padding-inline:0}
+
+/* Two equally sized, low-profile navigation cards. Counts float at the
+   upper corner so longer labels and large counts never squeeze the row. */
+.chat-inbox-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+ margin:6px var(--lg-page-inset) 9px;
+}
+.chat-inbox-grid>.inbox-shortcut{
+ position:relative;min-width:0;width:100%;margin:0;padding:9px 10px;
+ min-height:56px;display:flex;align-items:center;justify-content:flex-start;gap:8px;
+ border-radius:19px;
+}
+.chat-inbox-grid>.inbox-shortcut>.inbox-icon{
+ width:34px;height:34px;flex:0 0 34px;border-radius:12px;
+}
+.chat-inbox-grid>.inbox-shortcut>.inbox-icon>.ico{width:20px;height:20px}
+.chat-inbox-grid>.inbox-shortcut>strong{
+ font-size:14px;font-weight:700;line-height:1.35;flex:1;min-width:0;
+ overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;
+}
+.chat-inbox-grid>.inbox-shortcut>.unread,
+.chat-inbox-grid #systemInboxBadge>.unread{
+ position:absolute;top:-5px;right:7px;z-index:1;min-width:19px;
+ height:19px;padding:2px 5px;border-radius:20px;text-align:center;
+ line-height:15px;font-size:11px;border:1px solid #fff;
+}
+.chat-inbox-grid #systemInboxBadge{position:static;display:contents}
+.chat-list-heading{padding-inline:var(--lg-page-inset)}
+@media(max-width:350px){
+ :root{--lg-row-inset:13px;--lg-page-inset:13px}
+ .chat-inbox-grid{gap:8px}
+ .chat-inbox-grid>.inbox-shortcut{gap:6px;padding:8px;min-height:54px}
+ .chat-inbox-grid>.inbox-shortcut>.inbox-icon{width:30px;height:30px;flex-basis:30px}
+ .chat-inbox-grid>.inbox-shortcut>.inbox-icon>.ico{width:18px;height:18px}
+ .chat-inbox-grid>.inbox-shortcut>strong{font-size:13px}
+ .main-shell .chat-row{padding-inline:var(--lg-page-inset)}
+ .rel-section>.widget-edit-row{gap:5px}
+ .drawer .account-row{padding-inline:9px}
+}

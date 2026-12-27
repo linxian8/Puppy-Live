@@ -1,0 +1,12 @@
+{
+  "name":"puppy-live",
+  "version":"3.0.21",
+  "private":true,
+  "license":"AGPL-3.0-only",
+  "scripts":{
+    "build":"node assemble-tools.mjs && node build.mjs",
+    "dev":"npm run build && node scripts/local-dev.mjs",
+    "test":"npm run build && node scripts/test.mjs"
+  },
+  "devDependencies":{"miniflare":"^4.0.0"}
+}

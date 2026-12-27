@@ -1,0 +1,1 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/puppy_brand"/><foreground android:drawable="@drawable/puppy_foreground"/></adaptive-icon>

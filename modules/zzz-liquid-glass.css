@@ -1,0 +1,300 @@
+/* Puppy Live Liquid Glass · Social.16
+ * Local, self-contained appearance layer. Existing geometry and event handlers stay
+ * intact. Optical depth on scrolling content is rendered with cheap gradients;
+ * actual backdrop blur is reserved for a few fixed/sticky navigation surfaces.
+ * Parchment certificates, maps, signatures, user media and ticket barcodes retain
+ * their original artwork. The fallback is intentionally legible without blur.
+ */
+:root {
+  --brand:#f47d35; --primary-fill:#bd501b; --accent:#9d411d;
+  --on-accent:#fff; --accent2:#fce0cc; --on-accent2:#633316;
+  --surface:#f8eee8; --surface-low:#fffcf8; --surface-mid:#f3e6dd;
+  --surface-high:#ead9cf; --paper:#fffaf5;
+  --ink:#282523; --muted:#75665f; --line:#b694821f; --outline:#9d887c;
+  --green:#deefde; --on-green:#315f43; --teal:#dcefeb; --on-teal:#235f58;
+  --blue:#e0eaf9; --on-blue:#345c91; --lavender:#eee5f9; --on-lavender:#694c8e;
+  --gold:#f9e9c8; --on-gold:#775321; --error:#a12f2a; --error-container:#fbe2dd;
+  --radius-sm:14px; --radius-md:18px; --radius-lg:25px; --radius-xl:28px;
+  --lg-wall:radial-gradient(ellipse at 5% 0%,#fbd0ac 0%,transparent 49%),
+    radial-gradient(ellipse at 96% 34%,#e9e6fd 0%,transparent 47%),
+    radial-gradient(ellipse at 0% 83%,#f5d1ab 0%,transparent 44%),
+    radial-gradient(ellipse at 100% 92%,#c4e4df 0%,transparent 42%),#f8f2ed;
+  --lg-sheen:linear-gradient(157deg,transparent 12%,#fff5 25%,#fff1 38%,transparent 48%,#fff6 71%,transparent 89%);
+  --lg-glass:linear-gradient(135deg,rgba(255,255,255,.79),rgba(255,255,255,.38) 58%,rgba(255,255,255,.64));
+  --lg-solid:linear-gradient(150deg,#fffaf4,#f9eae0);
+  --lg-edge:1px solid rgba(255,255,255,.91);
+  --lg-shadow:0 6px 18px #79583c13,inset 0 1px 1px #fff,inset 0 -1px 1px #ffffff65;
+  --lg-control-shadow:0 3px 9px #79583c12,inset 0 1px 1px #fff;
+  --lg-peach:linear-gradient(135deg,#fff9efbb,#ffe0c8a6 62%,#fff4e5bb);
+  --lg-mint:linear-gradient(135deg,#ffffffba,#d9f1df9e 62%,#ebfff1b0);
+  --lg-aqua:linear-gradient(135deg,#ffffffba,#d1ece9a8 62%,#ebfffbab);
+  --lg-lavender:linear-gradient(135deg,#ffffffbd,#e9ddfba8 62%,#f8f1ffbc);
+  --lg-blue:linear-gradient(135deg,#ffffffb8,#dae6fda8 62%,#f0f7ffbd);
+  --lg-gold:linear-gradient(135deg,#fffdf0cc,#f9e3b7ac 62%,#fff8e6bd);
+  background:#f4e8df;
+}
+html{background:#f4e8df;min-height:100%}
+body{background:var(--lg-wall);background-attachment:fixed;position:relative;isolation:isolate;color:var(--ink);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:var(--lg-sheen);}
+.shell,.shell main,.detail-content,.chatview,.chatlog,.profile-top,.login,.landing{background:transparent}
+.shell{position:relative}
+.main-shell,.detail-shell{box-shadow:0 0 48px #6c4d3610}
+.pagepad{padding:16px 18px 26px}
+h1,h2,h3,h4{letter-spacing:-.035em}
+.muted,small{color:var(--muted)}
+/* Lens-like floating chrome. Readable tinted fallback for WebViews without blur. */
+.tabnav,.profiletabs,.replybar,.chat-form .composer,.action-popover,.chat-search-popover,.drawer,.modal-panel{
+ background:var(--lg-solid);border:var(--lg-edge);box-shadow:var(--lg-shadow);
+}
+@supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))){
+ .tabnav,.profiletabs,.replybar,.chat-form .composer,.action-popover,.chat-search-popover,.drawer,.modal-panel{
+  background:linear-gradient(145deg,#fffdf4b8,#fff9f0a8 62%,#fff6edc9);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);
+ }
+}
+/* Sticky labels stay over the original page wallpaper, without a separate bar.
+   A soft lower edge keeps moving text out from under the title while scrolling. */
+.topbar,.pagebar,.subhead,.forumtools,.forumtitle{
+ background:transparent;border:0;box-shadow:none;
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.topbar,.pagebar,.subhead{position:sticky;top:0;isolation:isolate}
+.topbar::before,.pagebar::before,.subhead::before{
+ content:"";position:absolute;inset:0 0 -12px;z-index:-1;pointer-events:none;
+ background:var(--lg-sheen),var(--lg-wall);background-attachment:fixed;
+ -webkit-mask-image:linear-gradient(#000 0 72%,transparent);
+ mask-image:linear-gradient(#000 0 72%,transparent);
+}
+.topbar{height:60px;padding:8px 18px}
+.topbar .brand{font-size:21px;letter-spacing:-.8px}
+.logo,.topbar .logo,.login .logo,.landing .logo{background:linear-gradient(145deg,#ffac74,#ef702c);border:1px solid #fff9;border-radius:14px;box-shadow:0 4px 10px #c9653834,inset 0 1px 2px #ffdbb9}
+.pagebar h1{font-size:28px;line-height:1.15}
+.pagebar .actions .iconbutton,.subhead .iconbutton,.modal-close,.iconbutton,.chat-tools-toggle{
+ background:var(--lg-glass);border:var(--lg-edge);box-shadow:var(--lg-control-shadow);color:var(--ink);border-radius:50%;
+}
+.pagebar .actions .accent-action,.accent-action{background:var(--lg-peach);color:var(--accent)}
+.tabnav{height:64px;width:min(calc(100% - 30px),670px);bottom:calc(10px + env(safe-area-inset-bottom));padding:4px 5px;border-radius:34px;gap:2px;
+ box-shadow:0 8px 27px #6e503222,inset 0 1px 2px #fff,0 0 0 1px #ffffff6b}
+.tabnav button,.tabnav button.active{height:54px;min-height:54px;border-radius:28px;gap:3px;color:#67584f;position:relative;isolation:isolate}
+.tabnav button.active{color:#9d411d;font-weight:740}
+.tabnav button.active::before{content:"";position:absolute;inset:0 2px;border-radius:28px;background:linear-gradient(145deg,#fff9,#ffd5b5b8);border:1px solid #ffffffdf;box-shadow:0 2px 7px #92572213,inset 0 1px 1px #fff;z-index:-1}
+.tabnav button .navicon,.tabnav button.active .navicon{width:42px;height:28px;background:transparent;border-radius:0;color:inherit}
+.tabnav button:active .navicon{background:transparent}
+.tabnav .ico{width:22px;height:22px}
+.content{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.primary,.secondary,.danger,.modal-actions .modal-primary,.modal-actions .modal-cancel,.modal-actions .modal-danger{
+ border-radius:100px;min-height:46px;border:var(--lg-edge);box-shadow:var(--lg-control-shadow);
+}
+.primary,.modal-actions .modal-primary{background:linear-gradient(145deg,#e98949,#b74818);border-color:#fff7;color:#fff;text-shadow:0 1px 1px #71311338;box-shadow:0 5px 12px #a751272b,inset 0 1px 1px #ffffff85}
+.primary:active,.modal-actions .modal-primary:active{background:linear-gradient(145deg,#ce773c,#9d4017)}
+.secondary,.modal-actions .modal-cancel,.pick-button,.widget-order-btn,.tree-toggle,.modal-actions button{
+ background:var(--lg-glass);color:var(--ink);border:var(--lg-edge);box-shadow:var(--lg-control-shadow)
+}
+.danger,.modal-actions .modal-danger{background:linear-gradient(145deg,#fff2ed,#f9d8d4);color:var(--error)}
+button:active:not(:disabled){transform:scale(.975)}
+/* Semi-transparent bodies: no per-row backdrop blur in scrolling lists. */
+.card,.rel-section,.home-summary,.role-overview,.dash-widget,.dash-shortcut,.task-card,.store-product,.store-member,.store-balance,.contract-intro,.contract-box,.contract-person,.puppy-status-card,.puppy-status-person,.device-card,.device-owner-group,.device-scan-row,.loc-card,.loc-person,.tree-card,.tree-settings,.login form,.landing .hero,.landing .features article{
+ background:var(--lg-glass);border:var(--lg-edge);border-radius:var(--radius-lg);box-shadow:var(--lg-shadow);
+}
+.home-welcome,.role-home .home-welcome{margin-bottom:15px}
+.home-welcome-line>.avatar{height:47px;width:47px}
+.home-welcome h1{font-size:29px;line-height:1.18}
+.avatar{background:linear-gradient(135deg,#fff7e9,#fbcdb2);color:var(--on-accent2);border:2px solid #fff;box-shadow:0 3px 9px #7f5b421c}
+.identity-pill,.widget-open,.memberlink,.store-ledger-link{background:var(--lg-glass);border:var(--lg-edge);box-shadow:var(--lg-control-shadow);color:var(--ink);border-radius:100px}
+.role-overview,.home-summary{background:radial-gradient(ellipse at 100% 5%,#ffceaf9e,transparent 66%),var(--lg-glass);border-radius:28px;padding:18px;margin-bottom:18px;color:var(--ink);position:relative;isolation:isolate;overflow:hidden}
+.role-overview::after{content:"";position:absolute;pointer-events:none;right:-44px;top:-50px;border:1px solid #fff9;border-radius:50%;width:220px;height:150px;transform:rotate(-22deg);background:linear-gradient(140deg,#fff9,#f4a77e10);box-shadow:inset 0 2px 6px #fff6,0 8px 23px #d9987625;z-index:-1}
+.role-overview:active{background:var(--lg-peach)}
+.role-overview-line .overview-label{color:#866857;font-size:12px;font-weight:600}
+.role-overview-line .owner-name{font-size:24px;color:var(--ink)}
+.role-overview-line strong,.home-summary strong{font-size:34px;color:var(--ink)}
+.role-overview-line>.avatar.lg{width:57px;height:57px;border:2px solid white;order:-1}
+.role-overview-line:has(>.avatar.lg)>div{flex:1}
+.role-overview-bottom{border-top:1px solid #fff9;margin-top:12px;padding:10px 0 0;color:#76513b;font-size:13px}
+.home-summary div+div{border-color:#fff9}
+.overview-paws .avatar{border-color:#fff;background:var(--lg-peach)}
+.dashboard-label h2{font-size:19px;font-weight:730}
+.role-home .dashboard-label{margin-top:20px}
+.shortcut-carousel{background:transparent;overflow-x:auto;border:0;border-radius:0;padding:2px 0 6px}
+.shortcut-page{gap:9px}
+.dash-shortcut,.dash-shortcut[data-id]{min-height:86px;border-radius:22px;padding:9px 4px;gap:5px;box-shadow:var(--lg-control-shadow)}
+.dash-shortcut:active{border-radius:22px;transform:scale(.97)}
+.dash-shortcut .dash-icon{width:37px;height:37px;border-radius:13px;border:1px solid #fff9;box-shadow:inset 0 1px 1px #fff9;background:#fff7}
+.dash-shortcut .dash-icon .ico{width:23px;height:23px}
+.dash-shortcut strong{font-size:13px}
+.dash-shortcut[data-id^="task|"],.dash-widget[data-widget=task],.dash-icon.dash-task{background:var(--lg-peach)}
+.dash-shortcut[data-id^="store|"],.dash-widget[data-widget=store],.dash-icon.dash-store,.store-balance{background:var(--lg-gold)}
+.dash-shortcut[data-id^="contract|"],.dash-widget[data-widget=contract],.dash-icon.dash-contract,.contract-intro{background:var(--lg-lavender)}
+.dash-shortcut[data-id^="status|"],.dash-widget[data-widget=status],.dash-icon.dash-status{background:var(--lg-mint)}
+.dash-shortcut[data-id^="device|"],.dash-widget[data-widget=device],.dash-icon.dash-device{background:var(--lg-blue)}
+.dash-shortcut[data-id^="location|"],.dash-widget[data-widget=location],.dash-icon.dash-location{background:var(--lg-aqua)}
+.dash-widget[data-widget]{border-radius:25px;padding:15px;color:var(--ink)}
+.widget-heading .dash-icon{box-shadow:var(--lg-control-shadow);border:1px solid #fff9;background:#fff8!important;border-radius:12px}
+.widget-heading{margin-bottom:10px}
+.widget-heading strong{font-size:16px}
+.widget-open{min-height:38px;font-size:12px;padding:6px 12px}
+.dash-widget[data-widget=task] .task-widget-count strong{font-size:30px;color:#82431e}
+.widget-empty{background:#fff5;border-color:#a78c7966;border-radius:24px}
+.rel-section-head,.agreement-section .rel-section-head{background:#ffffff36;border-color:#ffffffab}
+.agreement-pair{background:var(--lg-peach);border:var(--lg-edge);box-shadow:var(--lg-shadow)}
+/* Community remains a one-column forum; the row layout and ordering are unchanged. */
+.forumtools select,.forumtools>.iconbutton,.forumtools .filters .active,.filters .active,
+ .profiletabs button.active,.task-tab.active,.store-tab.current,.count,.tag,.relationship-badge{
+ background:var(--lg-glass);border:var(--lg-edge);box-shadow:var(--lg-control-shadow);color:var(--accent);border-radius:100px;
+}
+.forumtools .filters .active,.filters .active,.profiletabs button.active,.task-tab.active,.store-tab.current{background:var(--lg-peach)}
+.row,.chat-row,.listitem{background:transparent;border-bottom:1px solid #b6948225}
+.row,.chat-row{padding-inline:18px}
+.row.pinned{background:var(--lg-peach);border-left-color:#e19258}
+.row:active,.listitem:active{background:#ffffff66}
+.tag{background:var(--lg-aqua);color:var(--on-teal)}
+.count{color:#76513b}
+.post-detail{background:#fff7;border:0;border-radius:0 0 28px 28px;box-shadow:0 4px 18px #79583c0c}
+.post-detail .buttonrow button,.chat-tool .tool-icon,.chat-tool.pick-button>.ico,.empty>.ico{
+ background:var(--lg-glass);border:var(--lg-edge);box-shadow:var(--lg-control-shadow);color:var(--accent)
+}
+.post-detail .buttonrow button.active{background:var(--lg-peach)}
+.comment{border-color:#b6948227}
+.replybar{border-width:1px 0 0}
+.postimg,.pick-preview{border-radius:18px}
+.empty>.ico{border-radius:22px;background:var(--lg-peach)}
+/* Chat glass bubbles with clear differences for sent/received and card types. */
+.inbox-row{background:var(--lg-aqua);border:var(--lg-edge);box-shadow:var(--lg-shadow);border-radius:24px}
+.inbox-icon{background:#ffffff73;border:var(--lg-edge);box-shadow:var(--lg-control-shadow);color:var(--on-teal)}
+.unread{background:#c45c26;color:white;box-shadow:0 1px 5px #9d411d26}
+.bubble,.relation-message,.contract-message{background:linear-gradient(145deg,#ffffffe8,#fff9f1b3);border:var(--lg-edge);box-shadow:0 3px 9px #79583c0c;border-radius:20px 20px 20px 7px;color:var(--ink)}
+.mine .bubble,.mine .relation-message,.mine .contract-message{background:linear-gradient(145deg,#ffefdcf0,#ffd2b3d6);border:var(--lg-edge);box-shadow:0 3px 9px #ad7b4f13;border-radius:20px 20px 7px 20px;color:var(--on-accent2)}
+.relation-message-icon,.mine .relation-message-icon,.contract-message .relation-message-icon{background:var(--lg-lavender);color:var(--on-lavender);border:var(--lg-edge);box-shadow:var(--lg-control-shadow)}
+.mine .relation-message-icon,.mine .contract-message .relation-message-icon{background:var(--lg-peach);color:var(--accent)}
+.chat-form{background:transparent;border:0}
+.chat-form .composer{border-width:1px 0 0}
+.chat-tools-panel{background:#fff8f2d9;border-top:1px solid #fff9}
+.group-sender,.chatintro{color:var(--muted)}
+/* Profile, search, settings, friend and relation screens. */
+.profilecover,.edit-cover-preview{background:radial-gradient(ellipse at 0 8%,#ffd5af,transparent 65%),radial-gradient(ellipse at 95% 72%,#cedbe9,transparent 62%),linear-gradient(135deg,#fbe7dd,#e9e0f8)}
+.profilecover .overlay{background:var(--lg-glass);border:var(--lg-edge);box-shadow:var(--lg-shadow)}
+.profile-top.own-profile .avatar.lg,.profile-top.other-profile .avatar.lg{border-color:white;box-shadow:0 5px 15px #79583c20}
+.profilebody{background:linear-gradient(180deg,#fff7,#fff3);border-radius:0 0 25px 25px}
+.profiletabs{margin:8px 12px 5px;padding:4px;gap:4px;border-radius:25px;top:0}
+.profiletabs button{min-height:43px;border:1px solid transparent;border-radius:22px;margin:0}
+.profiletabs button.active{border:var(--lg-edge);border-bottom:1px solid #fff9;font-weight:730}
+.drawer{border-radius:28px 0 0 28px;box-shadow:-12px 0 35px #5a423a1f}
+.drawer-account,.account-row,.friend-search,.chat-search-box,.chat-search-section,.chat-search-result{
+ background:var(--lg-glass);border:var(--lg-edge);box-shadow:var(--lg-control-shadow);border-radius:18px;
+}
+.drawer-account{background:var(--lg-peach)}
+.drawer-link,.drawer-title{border-color:#b6948225}
+.drawer-shade,.modal-shade{background:#352c294f}
+.action-popover{padding:6px;border-radius:22px;box-shadow:0 8px 25px #5c433632}
+.action-popover button{border-radius:15px}
+.modal-panel{border-radius:30px;box-shadow:0 16px 50px #4b352b27,inset 0 1px 2px #fff;padding:22px}
+.is-sheet .modal-panel{border-radius:30px 30px 0 0;padding-top:17px}
+.is-sheet .modal-panel::before{background:#ae968566}
+.is-sheet .modal-actions .modal-action{background:#fff4;border-color:#fff8;border-radius:15px;box-shadow:none}
+#toast{background:#49372eee;border:1px solid #ffffff40;color:#fff;border-radius:22px;box-shadow:0 6px 20px #36251a30}
+.notice{background:var(--lg-peach);border:var(--lg-edge);box-shadow:var(--lg-control-shadow)}
+.sk-block,.sk-card{background:linear-gradient(135deg,#ffffffb8,#fff6e85e);border:var(--lg-edge);box-shadow:var(--lg-control-shadow)}
+.sk-avatar,.sk-line{background:#ad988927}
+.tree-node.tree-self{background:var(--lg-peach);border:var(--lg-edge)}
+.tree-owner-label{background:var(--lg-peach);color:var(--on-accent2)}
+.tree-dog-label,.tree-toggle-enabled{background:var(--lg-aqua);color:var(--on-teal)}
+.tree-trunk,.tree-leaf::before,.tree-leaf::after{background:#98776380}
+.tree-empty>span{background:var(--lg-peach);border:var(--lg-edge);box-shadow:var(--lg-control-shadow)}
+/* Forms and module-specific components. Keep semantic colors, contrast and all
+   existing controls. Avoid opacity/filters on signature, maps or user images. */
+:where(input,textarea,select):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),
+.task-form input:not([type=checkbox]):not([type=radio]):not([type=file]),.task-form select,.task-form textarea,
+.store-form input,.store-form textarea,.contract-form input,.contract-form textarea,.contract-signlabel input,
+.replybar textarea,.replybar input,.chat-form .composer textarea,.modal-panel input[readonly]{
+ background:linear-gradient(145deg,#fffaf6dc,#fff8f0b3);border:1px solid #997b6638;border-radius:17px;color:var(--ink);box-shadow:inset 0 1px 4px #79583c07
+}
+input::placeholder,textarea::placeholder{color:#88776c}
+input[type=checkbox],input[type=radio]{accent-color:#ad501f}
+.task-tabs,.store-tabs{background:#fff5;border:var(--lg-edge);box-shadow:var(--lg-control-shadow);padding:4px;border-radius:25px}
+.task-tab,.store-tab{background:transparent;border:1px solid transparent;box-shadow:none}
+.task-filters,.task-form fieldset,.contract-terms,.store-empty{background:#fff6;border:var(--lg-edge);border-radius:20px}
+.task-coins,.task-note,.store-chip{background:var(--lg-gold);color:var(--on-gold);border:1px solid #fff8}
+.task-status.status-done,.store-chip,.contract-chip.signed{background:var(--lg-mint);color:var(--on-green)}
+.task-status.status-overdue,.task-status.status-failed{background:var(--error-container);color:var(--error)}
+.task-status.status-paused{background:#ece8e3;color:#6c6056}
+.store-balance>strong{color:#78511c;font-size:42px}
+.store-balance,.contract-intro{border-radius:28px}
+.store-ticket{box-shadow:0 5px 14px #886b3a1a}
+.contract-mark,.puppy-status-grid .puppy-status-choice,.device-kind-grid button,.device-cell-battery,
+.loc-map-controls button,.loc-stop.secondary,.contract-theme button{background:var(--lg-glass);border:var(--lg-edge);box-shadow:var(--lg-control-shadow)}
+.contract-page .contract-certificate{background:transparent;border:0;box-shadow:none;padding:0}
+.contract-page .contract-theme{background:#ffffff63;border:var(--lg-edge);border-radius:25px;box-shadow:var(--lg-control-shadow)}
+.contract-page .contract-theme .chosen{background:var(--lg-gold);color:#50391f;border:var(--lg-edge)}
+.contract-page .contract-certificate #contract-save{border-radius:100px}
+.contract-chip{background:var(--lg-lavender);color:var(--on-lavender)}
+.puppy-status-grid .puppy-status-choice{border-radius:22px}
+.puppy-status-grid .puppy-status-choice.selected{background:var(--lg-mint);border:1px solid #91b08a;color:var(--on-green);border-radius:22px}
+.puppy-status-grid .puppy-status-add{background:#fff5;border:1px dashed #aa9889;border-radius:22px;box-shadow:none}
+.puppy-status-chips span{background:var(--lg-mint);border:1px solid #fff9;color:var(--on-green)}
+.loc-person.is-active{background:var(--lg-aqua);border:var(--lg-edge)}
+.loc-map,.loc-map-empty{border-radius:23px}
+.loc-map-empty{background:var(--lg-aqua);color:var(--on-teal)}
+.device-kind-grid button{border-radius:20px}
+.task-rest-switch,.drawer .switch,.agreement-rule .switch{box-shadow:inset 0 1px 3px #6b50422a}
+.task-rest-switch.on,.drawer .switch:checked,.agreement-rule .switch:checked{background:#4f936e;color:white}
+.task-rest-switch span,.drawer .switch:before{box-shadow:0 1px 4px #38534033}
+.login{padding-top:max(42px,env(safe-area-inset-top));}
+.login form{padding:20px;border-radius:28px}
+.landing .hero{background:var(--lg-glass);border-radius:30px}
+.landing .features article:nth-child(2){background:var(--lg-lavender)}
+.landing .features article:nth-child(3){background:var(--lg-aqua)}
+/* Older WebViews and accessibility preferences use the solid glass fallback. */
+@media (prefers-reduced-transparency:reduce){
+ .tabnav,.profiletabs,.replybar,.chat-form .composer,.drawer,.modal-panel,.action-popover{background:#fff7f0;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-reduced-motion:reduce){button,.tabnav .navicon,.modal-panel,.drawer{animation:none!important;transition:none!important}button:active:not(:disabled){transform:none}}
+@media (max-width:350px){
+ .pagepad{padding-inline:13px}
+ .tabnav{width:calc(100% - 18px)}
+ .tabnav button{font-size:11px}
+ .role-overview,.home-summary{padding:14px}
+ .dash-shortcut[data-id]{min-height:78px}
+ .dash-shortcut .dash-icon{width:33px;height:33px}
+ .profiletabs{margin-inline:8px}
+ .topbar{padding-inline:12px}
+ .pagebar{padding-inline:12px;gap:6px}
+ .pagebar h1{font-size:24px}
+ .pagebar .actions{gap:4px}
+ .pagebar .actions .iconbutton{width:44px;height:44px;min-height:44px}
+ .forumtools{padding-inline:8px;gap:3px}
+ .forumtools .filters button{padding-inline:5px}
+}
+/* The relationship hero mirrors the approved concept, with live cached metrics
+   and independent controls for the members, tasks and shop destinations. */
+.role-overview-card{
+ border-radius:28px;padding:17px 17px 13px;position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 100% 5%,#ffceaf9e,transparent 66%),var(--lg-glass);
+ border:var(--lg-edge);box-shadow:var(--lg-shadow);margin-bottom:19px
+}
+.role-overview-card::after{content:"";position:absolute;pointer-events:none;right:-44px;top:-55px;border:1px solid #fff9;border-radius:50%;width:220px;height:150px;transform:rotate(-22deg);background:linear-gradient(140deg,#fff9,#f4a77e10);box-shadow:inset 0 2px 6px #fff6,0 8px 23px #d9987625;z-index:-1}
+.role-overview-card>.role-overview{display:flex;align-items:center;gap:10px;background:transparent;border:none;box-shadow:none;padding:0;margin:0;border-radius:0;overflow:visible}
+.role-overview-card>.role-overview:after{display:none}
+.role-overview-card>.role-overview .role-overview-line{min-width:0;flex:1;gap:9px}
+.role-overview-card>.role-overview .role-overview-line .owner-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.role-overview-card>.role-overview .role-overview-line .overview-paws{max-width:90px;flex-wrap:wrap;justify-content:flex-end}
+.role-overview-card .role-overview-bottom{border:var(--lg-edge);background:#fff8;box-shadow:var(--lg-control-shadow);border-radius:30px;margin:0;padding:8px 9px;gap:3px;white-space:nowrap;flex:none;font-size:12px}
+.role-overview-card .role-overview-bottom .ico{width:14px;height:14px}
+.hero-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #fff9;margin-top:14px;padding-top:11px;gap:0}
+.hero-metric{padding:0 8px 0 0;display:flex;align-items:center;text-align:left;gap:9px;min-width:0;min-height:42px;background:transparent;border:0;color:var(--ink)}
+.hero-metric+.hero-metric{padding:0 0 0 12px;border-left:1px solid #b6948228;border-radius:0}
+.hero-metric-icon{width:34px;height:34px;flex:none;display:grid;place-items:center;background:#fff8;border:var(--lg-edge);box-shadow:var(--lg-control-shadow);border-radius:13px;color:#ba652f}
+.hero-metric-icon .ico{width:19px;height:19px}
+.hero-metric-copy{min-width:0;display:flex;flex-direction:column;line-height:1.18;gap:3px}
+.hero-metric-copy b{font-size:20px;font-weight:740;overflow-wrap:anywhere}
+.hero-metric-copy small{font-size:11px;color:#765e51;line-height:1.2}
+@media(max-width:350px){
+ .role-overview-card{padding:13px}
+ .role-overview-card .role-overview-bottom{font-size:11px;padding:7px}
+ .role-overview-card .role-overview-line>.avatar.lg{width:45px;height:45px}
+ .role-overview-card .role-overview-line .owner-name{font-size:20px}
+ .role-overview-card>.role-overview .role-overview-line .overview-paws{max-width:65px}
+ .hero-metric{gap:6px}
+ .hero-metric+.hero-metric{padding-left:8px}
+}
+/* Same avatar/name wrapping even on engines without :has(). */
+.role-overview-card .role-overview-line>div:first-child{flex:1;min-width:0}

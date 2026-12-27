@@ -1,0 +1,12 @@
+import {releaseHistory} from './release-history.mjs';
+import {readFile,writeFile,mkdir,copyFile,readdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const names=['HOME','APP','CSS','CLIENT','CACHE','TOOLS','TOOLS_CSS','ADMIN_HTML','ADMIN_JS','ADMIN_CSS','HOME_CSS'],files=['home.html','index.html','style.css','app.js','cache.js','tool-modules.js','tools.css','admin.html','admin.js','admin.css','home.css'];await mkdir('dist/server',{recursive:true});
+const apk=await readFile('android/build/Puppy-Live-Social-21.apk').catch(e=>{if(e.code==='ENOENT')return Buffer.alloc(0);throw e;});
+const release={versionCode:21,versionName:'3.0-social.21',available:apk.length>0,size:apk.length,sha256:createHash('sha256').update(apk).digest('hex')};
+const history=await releaseHistory(release);
+const showcaseFiles=(await readdir('client/showcase')).filter(f=>/^[a-z-]+\.jpg$/.test(f)).sort();
+const showcase=Object.fromEntries(await Promise.all(showcaseFiles.map(async f=>[f,(await readFile('client/showcase/'+f)).toString('base64')])));
+await writeFile('dist/server/assets.mjs', (await Promise.all(files.map(async(f,i)=>'export const '+names[i]+' = '+JSON.stringify(await readFile('client/'+f,'utf8'))+';'))).join('\n')+'\nexport const APK='+JSON.stringify(apk.toString('base64'))+';\nexport const RELEASE='+JSON.stringify(release)+';\nexport const SHOWCASE='+JSON.stringify(showcase)+';\nexport const RELEASE_HISTORY='+JSON.stringify(history.html)+';\nexport const RELEASE_CSS='+JSON.stringify(history.css)+';\nexport const ARCHIVED_APKS='+JSON.stringify(history.archives)+';\n');
+const assets=await readFile('dist/server/assets.mjs','utf8');const modules=(await Promise.all((await readdir('modules')).filter(f=>f.endsWith('-server.js')).sort().map(f=>readFile('modules/'+f,'utf8')))).join('\n;\n');const worker=await readFile('worker.mjs','utf8');await writeFile('dist/server/index.js',assets.replaceAll('export const ','const ')+'\n'+modules+'\n'+worker.replace(/^import .*assets\.mjs';\n/,''));
+console.log(release);

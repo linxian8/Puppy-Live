@@ -1,0 +1,18 @@
+const vm=require('node:vm'),fs=require('fs'),assert=require('node:assert/strict');
+const pin={style:{},remove(){this.removed=true}},layer={isConnected:true,querySelector:s=>s==='.loc-marker'?pin:null,append(){},insertAdjacentHTML(){}};
+let paints=0,initialMarkup='';
+const box={clientWidth:320,clientHeight:200,dataset:{},querySelector:q=>q==='.loc-map-layer'&&paints?layer:null,querySelectorAll:()=>[],get innerHTML(){return initialMarkup},set innerHTML(v){paints++;initialMarkup=v}};
+const context={Date,Math,serial:1,token:'T',screen:'role-tool',param:'location|dog:11',me:{uid:1},roleModules:{},roleWidgets:{},roleModuleActions:{},document:{hidden:false,addEventListener(){}},window:{addEventListener(){}},localStorage:{getItem(){return null}},$:q=>q==='#locationMap'?box:null,button:s=>'<button>'+s+'</button>'};
+vm.createContext(context);vm.runInContext(fs.readFileSync('modules/location-client.js','utf8'),context);
+const run=s=>vm.runInContext(s,context);
+run("locationView={ctx:{stamp:1,t:'T'},rows:[{id:11,fix:{lat:10,lon:12,accuracy:20,updatedAt:Date.now()}}],mapAllowed:true};locDrawMap(locationView,locationView.rows[0]);");
+assert.equal(paints,1);assert.match(initialMarkup,/https:\/\/tile\.openstreetmap\.org\/13\/\d+\/\d+\.png/);assert.match(initialMarkup,/© OpenStreetMap/);
+run("locationView.rows[0].fix.lon+=.00001;locDrawMap(locationView,locationView.rows[0])");
+assert.equal(paints,1,'location-only change must keep tile DOM');assert.ok(pin.style.left.endsWith('px'));
+run("locationView.map.z=14;locDrawMap(locationView,locationView.rows[0])");assert.equal(paints,2);assert.match(initialMarkup,/https:\/\/tile\.openstreetmap\.org\/14\//);
+run("locationView.mapAllowed=false;locDrawMap(locationView,locationView.rows[0])");assert.equal(paints,2,'no rendering/request without existing map permission');
+run("locationView.mapAllowed=true;token='other';locDrawMap(locationView,locationView.rows[0])");assert.equal(paints,2,'account switch invalidates old map');
+const native=fs.readFileSync('android/src/com/yourpuppy/social/MapTileCache.java','utf8');
+assert.match(native,/50L\*1024L\*1024L/);assert.doesNotMatch(native,/setRequestProperty\("Cache-Control"/);assert.match(native,/If-None-Match/);assert.match(native,/If-Modified-Since/);
+assert.match(native,/r\.isForMainFrame\(\)/);assert.match(native,/tile\.openstreetmap\.org/);assert.match(native,/setInstanceFollowRedirects\(false\)/);
+console.log('PASS viewed-only tile URLs, local marker movement reuses DOM, zoom bounded, permission/identity guard, native cache constraints');

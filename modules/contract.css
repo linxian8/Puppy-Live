@@ -1,0 +1,32 @@
+.contract-page{display:flex;flex-direction:column;gap:14px;padding-bottom:30px}.contract-intro{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;background:linear-gradient(145deg,#fff7e5,#f8e5cb);border:1px solid #ecd6b7;border-radius:20px;padding:20px 15px;text-align:center}.contract-intro h2,.contract-box h3{margin:0}.contract-intro p{margin:0;color:#976d45}.contract-mark{display:grid;place-items:center;border-radius:17px;background:#fffdf6;width:46px;height:46px;color:#a57237}.contract-mark svg{height:26px;width:26px}.contract-person{display:flex;align-items:center;gap:11px;width:100%;border:1px solid var(--line,#ded6cd);background:var(--card,#fffdf8);padding:13px 12px;border-radius:16px;text-align:left;margin:8px 0;color:inherit}.contract-person .summary{flex:1;min-width:0}.contract-person>.ico{flex:none;color:#9b8067;width:17px}.contract-chip{flex:none;font-size:12px;border-radius:99px;background:#f6eee4;color:#966640;padding:5px 8px}.contract-chip.signed{background:#f5dfae;color:#885c28}.contract-box{border:1px solid #e9e0d6;background:#fffdfa;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:11px;min-width:0}.contract-form{display:flex;flex-direction:column;gap:12px}.contract-form label,.contract-signlabel{display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:14px}.contract-form input,.contract-form textarea,.contract-signlabel input{width:100%;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid #ddcfc2;font:inherit;background:#fffefb;color:inherit;box-sizing:border-box}.contract-form textarea{resize:vertical;line-height:1.55}.contract-field-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.contract-terms{background:#fff7e8;border-color:#ead5be}.contract-terms p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;margin:0}.contract-buttons{display:flex;align-items:center;gap:8px}.contract-buttons>*{flex:1;min-width:0}.contract-full{width:100%}.contract-page button{min-height:42px}.contract-page .dash-textlink{min-height:36px}.contract-page audio{width:100%;min-width:0}.contract-page canvas{max-width:100%;display:block}.contract-page #contract-pad,.contract-proof{width:100%;height:auto;aspect-ratio:10/3;border:1px dashed #cdb28d;border-radius:12px;background:#fff8e9;touch-action:none}.contract-signature{font-family:serif;font-style:italic;font-size:22px;margin:0;color:#865426;overflow-wrap:anywhere}.contract-check{display:flex;align-items:center;gap:10px;line-height:1.5;font-size:14px}.contract-check input{width:20px;height:20px;flex:none;accent-color:#a55f31}.contract-theme{display:flex;gap:8px}.contract-theme button{flex:1}.contract-theme .chosen{background:#fcf0dc;border-color:#d6ac70;color:#875725}.contract-certificate #contract-certificate{width:100%;height:auto;border-radius:10px;box-shadow:0 3px 12px #5d3b2920}.contract-back .secondary{font-size:13px}.contract-history{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #eee4db;font-size:14px}.contract-history small{font-size:12px;color:#897362}.contract-end{background:transparent;border:0;color:#a25040;font-weight:600}.contract-end-actions:empty{display:none}.contract-widget{display:flex;flex-direction:column;gap:5px}.contract-widget b{font-size:21px;color:#aa6d35}.contract-widget small{color:#796451;font-size:13px}.contract-page [hidden]{display:none!important}
+
+/* Wall47 recognition certificate layout and two-theme selector. */
+.contract-page .contract-heading{color:#8d7a69;padding:0 2px;text-align:left;font-size:15px}
+.contract-heading p{margin:0;line-height:1.5;overflow-wrap:anywhere}
+.contract-page .contract-certificate{padding:0;background:transparent;border:0;border-radius:0;gap:12px;box-shadow:none}
+.contract-page .contract-theme{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:#f8e7d7;padding:4px;border-radius:18px}
+.contract-page .contract-theme button{display:flex;justify-content:center;align-items:center;gap:7px;background:transparent;border:1px solid transparent;border-radius:15px;color:#33271d;font:inherit;font-weight:650;line-height:1.2;min-width:0;padding:9px 3px}
+.contract-page .contract-theme .chosen{background:#faf3e8;border-color:#dbccbb;color:#33271d;box-shadow:0 1px 3px #765e4320}
+.contract-swatch{display:block;flex:none;width:13px;height:13px;border-radius:50%;border:1px solid #d6a64b}
+.contract-swatch.blue{background:#203758}.contract-swatch.rose{background:#913949}
+.contract-page .contract-certificate canvas{border-radius:10px;box-shadow:0 4px 12px #bc95642b}
+.contract-page .contract-certificate #contract-save{margin-top:3px;color:#fff;background:linear-gradient(160deg,#d2732c,#9a3509);border:1px solid #b25c30;box-shadow:0 4px 9px #a95c3430}
+.contract-later{background:transparent;border:0;color:#8b725c;font:inherit}
+.contract-page .contract-check input{width:20px;min-width:20px;max-width:20px;height:20px;flex:0 0 20px;padding:0;margin:0 6px 0 0;box-shadow:none}
+
+/* Compact recognition keepsake cards in private chat. */
+.contract-message .relation-message-icon{background:#e9ddfa;color:#65468c}
+.mine .contract-message .relation-message-icon{background:#f2d5ba;color:#805522}
+.contract-message .relation-message-main strong,.contract-message .relation-message-main small{overflow-wrap:anywhere}
+.contract-message:disabled{opacity:.75;cursor:default}
+
+/* Local-first layout. Pre-authorized peer information and placeholders are available immediately;
+   signed content is painted only after the current authorization check. */
+.contract-loading-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.contract-loading-head small{font-size:12px;white-space:nowrap}
+.contract-skeleton-line{height:10px;background:currentColor;opacity:.10;border-radius:999px;width:100%}
+.contract-skeleton-line.short{width:46%}
+.contract-list-empty{padding:16px;display:grid;gap:14px}
+.contract-certificate-placeholder{display:flex;flex-direction:column;align-items:center;gap:16px;padding:22px 18px;min-height:216px;border:1px solid #d8c9b9;border-radius:12px;background:linear-gradient(180deg,#f0e5d8 0%,#fff9ef 100%)}
+.contract-preview-avatars{display:flex;gap:28px;justify-content:center;width:100%}
+.contract-preview-avatars i{display:block;width:48px;height:48px;border-radius:50%;background:#d8c9b9;opacity:.5}

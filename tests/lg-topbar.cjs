@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+const css=readFileSync('modules/zzz-liquid-glass.css','utf8');
+const headers=css.match(/\.topbar,\.pagebar,\.subhead,\.forumtools,\.forumtitle\{([^}]+)\}/)?.[1];
+assert.ok(headers);
+for(const attr of ['background:transparent','border:0','box-shadow:none','backdrop-filter:none']) assert.ok(headers.includes(attr));
+assert.match(css,/\.topbar,\.pagebar,\.subhead\{position:sticky;top:0;isolation:isolate\}/);
+const scrim=css.match(/\.topbar::before,\.pagebar::before,\.subhead::before\{([^}]+)\}/)?.[1];
+assert.ok(scrim);
+for(const attr of ['pointer-events:none','background:var(--lg-sheen),var(--lg-wall)','background-attachment:fixed','mask-image:linear-gradient(#000 0 72%,transparent)']) assert.ok(scrim.includes(attr));
+assert.doesNotMatch(css,/\.topbar,\.pagebar,\.subhead,\.tabnav/);
+assert.match(css,/\.pagebar \.actions \.iconbutton,[^{]+\{\s*background:var\(--lg-glass\)/);
+assert.match(css,/@media \(max-width:350px\)[\s\S]*?\.pagebar \.actions \.iconbutton\{width:44px;height:44px;min-height:44px\}/);
+console.log('PASS floating sticky header CSS and narrow touch bounds');

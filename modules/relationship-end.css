@@ -1,0 +1,10 @@
+/* Participant-only receipt, visually distinct from authored messages. */
+.end-relation-message .end-system-label{color:var(--muted);font-size:.78rem;font-weight:600}
+.end-relation-message .relation-message-main{min-width:0}
+.end-relation-message .relation-message-main strong,.end-relation-message .relation-message-main small{overflow-wrap:anywhere;white-space:normal}
+.rel-end-history{margin-top:14px}
+.rel-end-record{display:flex;align-items:flex-start;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.rel-end-record:last-child{border-bottom:0}
+.rel-end-dot{width:9px;height:9px;flex:0 0 9px;background:#b6795b;border-radius:50%;margin-top:7px}
+.rel-end-record strong,.rel-end-record small{display:block;overflow-wrap:anywhere}
+.rel-end-record small{margin-top:4px;color:var(--muted);font-size:.88rem}

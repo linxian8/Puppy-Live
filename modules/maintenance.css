@@ -1,0 +1,10 @@
+/* Application announcements and private feedback use the local LG component set. */
+.maintenance-dialog .modal-message{white-space:pre-wrap;max-height:52vh;overflow:auto;padding-right:3px}
+.maintenance-feedback .feedback-card{padding:20px}
+.maintenance-feedback h2{font-size:21px;line-height:1.35;margin:0 0 8px}
+.maintenance-feedback .feedback-card>p{font-size:13px;line-height:1.65;margin-bottom:20px}
+.maintenance-feedback form{display:grid;gap:9px}
+.maintenance-feedback form label{font-size:14px;font-weight:650}
+.maintenance-feedback textarea{min-height:160px;resize:vertical;border-radius:18px;padding:13px;background:var(--lg-glass,var(--paper))}
+.maintenance-feedback .feedback-count{text-align:right;color:var(--muted);font-size:12px}
+.maintenance-feedback #maintenanceFeedbackStatus{color:var(--muted);font-size:13px;text-align:center;white-space:pre-wrap}

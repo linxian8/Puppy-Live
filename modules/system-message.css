@@ -1,0 +1,22 @@
+.system-inbox-entry{margin-top:10px}
+.system-inbox-entry .inbox-icon{background:linear-gradient(140deg,#ffcf9e50,#f4dcba30);color:#884f34}
+#systemInboxBadge:empty{display:none}
+.system-inbox-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted,#796e65);padding:4px 2px 14px}
+.system-inbox-all{display:flex;align-items:center;gap:5px;border:0;border-radius:18px;padding:8px 13px;color:var(--accent,#86583d);background:#fff7;font-size:14px;font-weight:600}
+.system-inbox-all .ico{width:17px;height:17px}
+.system-inbox-all:disabled{opacity:.45}
+.system-message-row{padding:12px 13px!important;margin-bottom:11px;overflow:hidden}
+.system-message-main{width:100%;border:0;background:transparent;display:flex;align-items:flex-start;gap:11px;text-align:left;padding:0;color:inherit}
+.system-message-icon{flex:0 0 43px;width:43px;height:43px;border-radius:15px;display:grid;place-items:center;color:#874b2e;background:linear-gradient(145deg,#fff9,#ffc7a35b);border:1px solid #fffd}
+.system-message-icon.friend{color:#2b7074;background:linear-gradient(145deg,#fff9,#9de0ce55)}
+.system-message-icon.contract{color:#71519a;background:linear-gradient(145deg,#fff9,#cdb5e966)}
+.system-message-icon.task{color:#996021;background:linear-gradient(145deg,#fff9,#ffd28a66)}
+.system-message-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}
+.system-message-title{display:flex;align-items:center;gap:8px;min-width:0}
+.system-message-title strong{font-size:16px;line-height:1.35}
+.system-message-title .chat-list-unread-dot{flex:0 0 8px}
+.system-message-body{white-space:pre-wrap;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px;line-height:1.45;color:var(--muted,#796e65)}
+.system-message-date{font-size:12px;color:var(--muted,#796e65)}
+.system-message-main>.ico{flex:0 0 15px;width:15px;height:18px;margin-top:12px;color:var(--muted,#796e65)}
+.system-message-toggle{display:block;margin:8px 0 0 auto;border:0;background:transparent;color:var(--accent,#86583d);font-size:13px;padding:5px 8px}
+.system-message-row.system-unread{border-color:#fff!important}

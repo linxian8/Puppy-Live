@@ -1,0 +1,16 @@
+const {readFileSync}=require('fs'),assert=require('node:assert/strict'),vm=require('vm');
+const src=readFileSync('client/app.js','utf8');
+const from=src.indexOf('function relationEndDate('),to=src.indexOf('function relationBubble(',from);
+const context={me:{uid:11},e:x=>String(x).replaceAll('<','&lt;'),icon:()=>'<svg></svg>',act:(a,id)=>' data-act="'+a+'" data-id="'+id+'"'};
+vm.createContext(context);vm.runInContext(src.slice(from,to),context);
+const generated=context.endRelationBubble({src:22,end_relation_id:9,created:Date.now()});
+assert.match(generated,/系统通知/);assert.match(generated,/Puppy 关系已解除/);assert.match(generated,/对方已解除这段关系/);assert.match(generated,/data-act="rel-detail" data-id="9"/);
+assert.match(context.endRelationBubble({src:11,end_relation_id:3,created:1}),/你已解除这段关系/);
+const recorded=context.relationEndHistory({active:1,version:7,end_history:[{version:6,actor:11,ending:'friendship',created:1}]});
+assert.match(recorded,/解除记录/);assert.match(recorded,/你解除了关系/);assert.match(recorded,/删除好友/);
+const legacy=context.relationEndHistory({active:0,version:8,ended:Date.now(),end_history:[{version:6,actor:11,ending:'direct',created:1}]});
+assert.match(legacy,/关系已结束/);assert.match(legacy,/你解除了关系/);
+assert.equal(context.relationEndHistory({active:1,end_history:[]}), '');
+assert.equal((src.match(/m\.end_relation_id\?endRelationBubble\(m\)/g)||[]).length,2);
+assert.match(src,/sub\('Puppy 关系详情'\)/);assert.match(src,/agreementRules\(r\)\+relationEndHistory\(r\)/);assert.doesNotMatch(src,/主狗关系/);
+console.log('PASS relationship end card + detail history UI checks, including legacy/blocked end neutral status');

@@ -1,0 +1,36 @@
+/* Compact list-first forum: thumb only if content contains media. */
+.row.community-row{align-items:flex-start;gap:10px;padding-block:11px}
+.community-row-content{min-width:0;flex:1}
+.row .community-open{display:flex;gap:10px;width:100%;align-items:flex-start;border:0;border-radius:0;background:transparent;box-shadow:none}
+.community-copy{min-width:0;flex:1}
+.community-excerpt{font-size:13px;line-height:1.5;margin:5px 0 1px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;overflow-wrap:anywhere}
+.community-thumb{display:block;flex:none;width:64px;height:64px;object-fit:cover;border-radius:13px;background:#fff8;border:1px solid #fff}
+.community-row-actions{display:flex;align-items:center;gap:9px;min-width:0;margin-top:2px}
+.community-row-actions .community-action{display:inline-flex;align-items:center;gap:5px;min-width:44px;min-height:44px;padding:6px 7px;border-radius:22px;color:var(--muted);background:transparent;border:0;font-size:13px;box-shadow:none}
+.community-row-actions .community-action .ico{width:18px;height:18px}
+.community-row-actions .community-action.active{color:var(--accent);font-weight:650}
+.community-row-actions .community-action.active .ico{fill:var(--accent)}
+.community-row .community-action:focus-visible,.community-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.community-row-actions small{margin-left:auto;font-size:12px;text-align:right}
+.tag.community-type{background:var(--lg-lavender);color:var(--on-lavender)}
+.community-poll-fields{margin:12px 0;border:var(--lg-edge);border-radius:16px;padding:12px;background:var(--lg-glass)}
+.community-poll-fields[hidden],.community-poll-fields button[hidden]{display:none}
+.community-poll-fields>label{margin:0 0 8px}
+#pollOptions{display:grid;gap:8px}
+.community-add-option{display:inline-flex;gap:6px;margin-top:9px;font-size:14px}
+.community-poll{background:var(--lg-glass);border:var(--lg-edge);box-shadow:var(--lg-shadow);border-radius:20px;padding:12px;margin:16px 0}
+.community-poll-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.community-poll-option{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;margin:7px 0;padding:10px 12px;border:1px solid #fff;border-radius:14px;background:#ffffff65;text-align:left;min-height:48px}
+.community-vote-bar{position:absolute;left:0;inset-block:0;background:var(--lg-aqua);z-index:-1;border-radius:13px}
+.community-poll-option.chosen{border-color:#bc8258;color:var(--on-accent2);font-weight:650}
+.community-poll-option.chosen .community-vote-bar{background:var(--lg-peach)}
+.community-vote-label{display:flex;gap:5px;align-items:center;overflow-wrap:anywhere;min-width:0}.community-vote-label .ico{width:18px;height:18px;flex:none}
+.community-vote-percent{flex:none;font-variant-numeric:tabular-nums;font-size:13px}
+.community-poll-note{display:block;margin-top:10px}
+.community-profile-labels{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:5px 0 8px}
+.community-profile-tag{display:inline-block;max-width:100%;padding:5px 10px;background:var(--lg-lavender);border:var(--lg-edge);border-radius:100px;color:var(--on-lavender);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.community-tag-edit{border-top:1px solid var(--line);padding-top:14px;margin-top:12px}
+.community-tag-edit .edit-section-title{display:flex;align-items:center;gap:3px}
+.community-tag-visibility{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:44px;margin:10px 0}
+.community-tag-visibility input[type=checkbox]{flex:none;margin:0;width:22px;height:22px;accent-color:var(--accent)}
+@media(max-width:350px){.row.community-row{padding-inline:12px;gap:8px}.community-thumb{width:53px;height:53px}.community-row-actions{gap:5px}.community-row .avatar{width:39px;height:39px}.community-excerpt{font-size:13px}.pagebar .actions:has([data-act=community-history]){gap:5px}.pagebar .actions:has([data-act=community-history]) .iconbutton{width:42px;min-width:42px;height:44px}}

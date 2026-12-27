@@ -1,0 +1,21 @@
+const vm=require('node:vm'),fs=require('fs'),assert=require('node:assert/strict');
+(async()=>{
+ const date=new Date(Date.now()+28800000).toISOString().slice(0,10),month=date.slice(0,7),start=Date.parse(date+'T00:00+08:00');
+ const list={innerHTML:''},permission={innerHTML:''},relation={id:12,dog_name:'小狗',balance:10},w={id:2,status:'pending',name:'期盼',note:'私人留言',created:Date.now(),dog_name:'小狗'};
+ let html='',calls=[],scope='dog:12';
+ const items=[{id:1,relation:12,title:'阅读',kind:'task',nickname:'小狗',start,end:start+3600000,period:'once',repeat:'once',publish:start,state:'done',submitted:start+1000,reviewed:null}];
+ const data={relation,balance:10,products:[],tickets:[],wishes:[w],members:[relation]};
+ const ctx={roleModules:{},roleWidgets:{},roleModuleActions:{},serial:1,token:'A',screen:'role-tool',param:'task|dog:12',e:String,act:()=>'',av:()=>'',icon:()=>'',button:(label,a,id)=>'<button data-act="'+a+'" data-id="'+id+'">'+label+'</button>',hydrate:()=>{},shell:v=>{html=v},sub:()=>'',toast:()=>{},$:x=>x==='#taskList'?list:x==='#taskPermission'?permission:null,document:{querySelectorAll:()=>[]},clearInterval:()=>{},setInterval:()=>1,modulePeek:path=>path.includes('/calendar?')?{month,items}:null,api:async path=>{calls.push(path);return path.includes('/calendar?')?{month,time:Date.now(),items}:path.startsWith('/tools/task')?{items:[],enabled:true,time:Date.now()}:data}};
+ vm.createContext(ctx);for(const file of ['modules/task-calendar-client.js','modules/task-client.js','modules/store-client.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
+ const run=s=>vm.runInContext(s,ctx);
+ await run("roleModules.task({identity:'dog:12',owner:false,stamp:1,t:'A',title:'主人的任务'})");assert.match(html,/日历/);
+ await run("roleModuleActions['task-filter']('calendar')");assert.match(list.innerHTML,/阅读/);assert.match(list.innerHTML,/已完成/);assert.match(list.innerHTML,/回到今天/);
+ assert.ok(calls.some(p=>p.includes('/calendar?scope=dog%3A12&month='+month)));
+ run("roleModuleActions['task-filter']('today')");assert.match(list.innerHTML,/暂无待办任务/);
+ await run("param='store|dog:12';roleModules.store({identity:'dog:12',owner:false,stamp:1,t:'A',title:'主人的商店'})");assert.match(html,/货架/);assert.doesNotMatch(html,/可以兑换/);assert.match(html,/我的票夹/);
+ run("roleModuleActions['store-tab']('wishes')");assert.match(html,/新愿望/);assert.match(html,/期盼/);assert.match(html,/撤回愿望/);assert.doesNotMatch(html,/转为商品/);
+ run("roleModuleActions['store-wish-add']()");assert.match(html,/提交愿望/);
+ await run("param='store|owner';roleModules.store({identity:'owner',owner:true,stamp:1,t:'A',title:'我的商店'})");run("roleModuleActions['store-tab']('wishes')");assert.match(html,/转为商品/);assert.match(html,/私人留言/);assert.doesNotMatch(html,/撤回愿望/);
+ run("roleModuleActions['store-wish-publish']('2')");assert.match(html,/愿望转为商品/);assert.match(html,/兑换价格/);assert.match(html,/确认上架/);
+ console.log('PASS calendar and wishes client entry paths and role-specific controls');
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,8 @@
+/* Long-press rows: ordinary scrolling is preserved on touch screens. */
+.chat-row[data-chat-list-kind]{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.chat-row.chat-list-pinned{background:linear-gradient(120deg,#fff8ec62,#f0c7ab1f)}
+.chat-list-pin{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-left:5px;color:var(--accent,#86583d)}
+.chat-list-unread-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--danger,#c84336);box-shadow:0 0 0 2px #fff9}
+.chat-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chat-list-read-all{display:flex;align-items:center;gap:5px;color:var(--accent,#86583d);font-size:13px;font-weight:650;padding:8px 0;background:transparent;border:0}
+.chat-list-read-all .ico{width:16px;height:16px}
