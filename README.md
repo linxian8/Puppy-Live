@@ -1,8 +1,33 @@
-# Puppy Live 3.0
+<p align="center">
+  <img src="brand/puppy-live.svg" width="100" alt="Puppy Live 图标">
+</p>
+<h1 align="center">Puppy Live 3.0</h1>
+<p align="center">每一天，都有陪伴。</p>
+<p align="center">
+  <strong>Social.21</strong> · Android 8.0+ / Web · AGPL-3.0
+</p>
+<p align="center">
+  <a href="https://yourpuppy-social.candyhe-aly51.chatgpt.site">官方网站</a> ·
+  <a href="https://yourpuppy-social.candyhe-aly51.chatgpt.site/download?v=21">下载 Android APK</a> ·
+  <a href="https://yourpuppy-social.candyhe-aly51.chatgpt.site/app">网页版体验</a> ·
+  <a href="https://yourpuppy-social.candyhe-aly51.chatgpt.site/releases">更新日志</a>
+</p>
 
 轻量的 Android / Web 陪伴与社交工具，当前开源快照为 **Social.21**（2026-12-27）。
 
 包含 Liquid Glass 界面、社区、私聊和群聊、好友、Puppy 关系、首页七项快捷工具、任务日历、商店和愿望清单、契约、近况、设备状态、定位及小窝档案，另有运营后台、公告和意见反馈。
+
+## 界面展示
+
+| 首页 | 社区 |
+| :---: | :---: |
+| <img src="docs/screenshots/home.jpg" width="230" alt="首页与常用功能"> | <img src="docs/screenshots/community.jpg" width="230" alt="社区讨论"> |
+
+| 聊天 | 任务 |
+| :---: | :---: |
+| <img src="docs/screenshots/chat.jpg" width="230" alt="私人聊天与关系邀请"> | <img src="docs/screenshots/tasks.jpg" width="230" alt="任务与打卡"> |
+
+> 图中账号和内容均为官网演示资料；界面会随版本更新。
 
 ## 结构
 
